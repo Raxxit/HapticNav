@@ -54,7 +54,7 @@ dependencies {
 
     // ── Room (local database) ────────────────────────────────
     // SavedLocation, SavedPath, PathWaypoint tables
-    val roomVersion = "2.6.1"
+    val roomVersion = "2.8.4"
     implementation("androidx.room:room-runtime:$roomVersion")
     implementation("androidx.room:room-ktx:$roomVersion")       // coroutine support
     ksp("androidx.room:room-compiler:$roomVersion")            // generates DAO implementations
@@ -70,6 +70,13 @@ dependencies {
 
     // ── Coroutines ───────────────────────────────────────────
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+
+    // ── Compose (leftover from template) ─────────────────────
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.material3)
 
     // ── Testing (leave as-is) ────────────────────────────────
     testImplementation("junit:junit:4.13.2")
