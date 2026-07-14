@@ -6,13 +6,39 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <RadioGroup
+        android:id="@+id/tab_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <RadioButton
+            android:id="@+id/rb_locations"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Locations"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/rb_paths"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Paths" />
+
+    </RadioGroup>
+
     <TextView
+        android:id="@+id/tv_empty"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Saved locations"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp" />
+        android:text="Nothing saved yet"
+        android:textColor="#888888"
+        android:visibility="gone"
+        android:layout_gravity="center"
+        android:layout_marginTop="48dp" />
 
     <ListView
         android:id="@+id/lv_locations"

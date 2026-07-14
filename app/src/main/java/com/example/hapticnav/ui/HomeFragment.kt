@@ -30,6 +30,12 @@ class HomeFragment : Fragment() {
         view.findViewById<Button>(R.id.btn_list).setOnClickListener {
             findNavController().navigate(R.id.action_home_to_list)
         }
+        view.findViewById<Button>(R.id.btn_debug)?.setOnClickListener {
+            findNavController().navigate(R.id.debugFragment)
+        }
+        view.findViewById<Button>(R.id.btn_debug2)?.setOnClickListener {
+            findNavController().navigate(R.id.debug2Fragment)
+        }
     }
 
     private fun navigateToSave(mode: NavigationMode) {

@@ -41,6 +41,22 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="?attr/materialButtonOutlinedStyle"
-        android:text="Saved locations" />
+        android:text="Saved locations"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btn_debug"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="?attr/materialButtonOutlinedStyle"
+        android:text="Debug GPS/Haptics"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btn_debug2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="?attr/materialButtonOutlinedStyle"
+        android:text="Debug Sensors" />
 
 </LinearLayout>

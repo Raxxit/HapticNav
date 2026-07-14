@@ -14,26 +14,41 @@ data class SavedLocation(
     val label: String,
     val mode: NavigationMode,
     val latitude: Double = 0.0,
-    val longitude: Double = 0.0
+    val longitude: Double = 0.0,
+    val compassBearing: Float = 0f,
+    val pressureHpa: Float = 0f,
+    val stepCount: Int = 0
 )
 
 @Dao
 interface SavedLocationDao {
     @Query("SELECT * FROM saved_locations")
-    fun getAll(): Flow<List<SavedLocation>>
+    fun getAllLocations(): Flow<List<SavedLocation>>
 
     @Insert
-    suspend fun insert(location: SavedLocation)
+    suspend fun insert(location: SavedLocation): Long
+
+    @Delete
+    suspend fun delete(location: SavedLocation)
 }
 
-// Stubs for other tables mentioned in build.gradle.kts comments
 @Entity(tableName = "saved_paths")
-data class SavedPath(@PrimaryKey val id: Long = 0)
+data class SavedPath(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val label: String,
+    val waypointCount: Int = 0
+)
 
 @Dao
 interface SavedPathDao {
     @Query("SELECT * FROM saved_paths")
-    fun getAll(): Flow<List<SavedPath>>
+    fun getAllPaths(): Flow<List<SavedPath>>
+
+    @Insert
+    suspend fun insert(path: SavedPath): Long
+
+    @Delete
+    suspend fun delete(path: SavedPath)
 }
 
 @Entity(tableName = "path_waypoints")
@@ -45,7 +60,7 @@ interface PathWaypointDao {
     fun getAll(): Flow<List<PathWaypoint>>
 }
 
-@Database(entities = [SavedLocation::class, SavedPath::class, PathWaypoint::class], version = 1)
+@Database(entities = [SavedLocation::class, SavedPath::class, PathWaypoint::class], version = 3)
 abstract class HapticNavDatabase : RoomDatabase() {
     abstract fun savedLocationDao(): SavedLocationDao
     abstract fun savedPathDao(): SavedPathDao
@@ -61,7 +76,9 @@ abstract class HapticNavDatabase : RoomDatabase() {
                     context.applicationContext,
                     HapticNavDatabase::class.java,
                     "haptic_nav_database"
-                ).build()
+                )
+                .fallbackToDestructiveMigration()
+                .build()
                 INSTANCE = instance
                 instance
             }

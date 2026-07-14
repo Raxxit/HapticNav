@@ -40,4 +40,14 @@
         android:name="com.example.hapticnav.ui.NavigateFragment"
         android:label="Navigating" />
 
+    <fragment
+        android:id="@+id/debugFragment"
+        android:name="com.example.hapticnav.ui.debug.D1DebugFragment"
+        android:label="D1 Debug" />
+
+    <fragment
+        android:id="@+id/debug2Fragment"
+        android:name="com.example.hapticnav.ui.debug.D2DebugFragment"
+        android:label="D2 Debug" />
+
 </navigation>

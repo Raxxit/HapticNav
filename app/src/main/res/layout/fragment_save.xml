@@ -11,8 +11,16 @@
         android:id="@+id/tv_status"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Ready to save"
+        android:text="Ready"
         android:textSize="16sp"
+        android:gravity="center"
+        android:layout_marginBottom="24dp" />
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
         android:layout_marginBottom="24dp" />
 
     <EditText
@@ -21,12 +29,20 @@
         android:layout_height="wrap_content"
         android:hint="Label (e.g. My car, Blue book)"
         android:inputType="text"
-        android:layout_marginBottom="24dp" />
+        android:layout_marginBottom="16dp" />
 
     <Button
         android:id="@+id/btn_save"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Save this location" />
+        android:text="Save"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btn_stop_path"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Stop recording"
+        android:visibility="gone" />
 
 </LinearLayout>
