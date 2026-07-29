@@ -5,7 +5,7 @@ import android.view.*
 import android.widget.*
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.hapticnav.HapticNavApp
@@ -23,7 +23,7 @@ class SaveFragment : Fragment() {
         NavigationMode.valueOf(requireArguments().getString("mode", "GPS"))
     }
 
-    private val viewModel: NavigationViewModel by viewModels {
+    private val viewModel: NavigationViewModel by activityViewModels {
         val app = requireActivity().application as HapticNavApp
         NavigationViewModelFactory(app.appModule)
     }

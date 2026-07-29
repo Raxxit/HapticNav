@@ -49,18 +49,36 @@ interface SavedPathDao {
 
     @Delete
     suspend fun delete(path: SavedPath)
+
+    @Query("UPDATE saved_paths SET waypointCount = :count WHERE id = :pathId")
+    suspend fun updateWaypointCount(pathId: Long, count: Int)
 }
 
 @Entity(tableName = "path_waypoints")
-data class PathWaypoint(@PrimaryKey val id: Long = 0)
+data class PathWaypoint(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val pathId: Long,
+    val sequenceIndex: Int,
+    val latitude: Double,
+    val longitude: Double
+)
 
 @Dao
 interface PathWaypointDao {
-    @Query("SELECT * FROM path_waypoints")
-    fun getAll(): Flow<List<PathWaypoint>>
+    @Query("SELECT * FROM path_waypoints WHERE pathId = :pathId ORDER BY sequenceIndex ASC")
+    fun getWaypointsForPath(pathId: Long): Flow<List<PathWaypoint>>
+
+    @Insert
+    suspend fun insert(waypoint: PathWaypoint): Long
+
+    @Query("DELETE FROM path_waypoints WHERE pathId = :pathId")
+    suspend fun deleteForPath(pathId: Long)
 }
 
-@Database(entities = [SavedLocation::class, SavedPath::class, PathWaypoint::class], version = 3)
+@Database(
+    entities = [SavedLocation::class, SavedPath::class, PathWaypoint::class],
+    version = 4
+)
 abstract class HapticNavDatabase : RoomDatabase() {
     abstract fun savedLocationDao(): SavedLocationDao
     abstract fun savedPathDao(): SavedPathDao
@@ -77,8 +95,8 @@ abstract class HapticNavDatabase : RoomDatabase() {
                     HapticNavDatabase::class.java,
                     "haptic_nav_database"
                 )
-                .fallbackToDestructiveMigration()
-                .build()
+                    .fallbackToDestructiveMigration()
+                    .build()
                 INSTANCE = instance
                 instance
             }

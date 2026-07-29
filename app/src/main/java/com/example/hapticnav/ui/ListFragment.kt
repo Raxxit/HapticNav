@@ -5,7 +5,7 @@ import android.view.*
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.hapticnav.HapticNavApp
@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
 
 class ListFragment : Fragment() {
 
-    private val viewModel: NavigationViewModel by viewModels {
+    private val viewModel: NavigationViewModel by activityViewModels {
         val app = requireActivity().application as HapticNavApp
         NavigationViewModelFactory(app.appModule)
     }
@@ -50,7 +50,10 @@ class ListFragment : Fragment() {
         listView.setOnItemClickListener { _, _, index, _ ->
             if (showingLocations) {
                 val location = currentLocations[index]
-                viewModel.startGpsNavigation(location)
+                when (location.mode) {
+                    NavigationMode.INDOOR -> viewModel.startIndoorNavigation(location)
+                    else                  -> viewModel.startGpsNavigation(location)
+                }
                 findNavController().navigate(R.id.action_list_to_navigate)
             } else {
                 val path = currentPaths[index]
